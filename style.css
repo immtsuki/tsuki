@@ -1,0 +1,188 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  opacity: 0;
+  animation: pageLoad 1.2s ease forwards;
+  background: #020300;
+  font-family: "Segoe UI", sans-serif;
+  color: #ccc;
+}
+
+/* Page fade-in */
+@keyframes pageLoad {
+  to { opacity: 1; }
+}
+
+/* Sections */
+.section {
+  min-height: 105vh;
+  width: 100%;
+  position: relative;
+}
+
+/* Hero & About */
+.hero, .about {
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  animation: fadeInUp 1.5s ease forwards;
+}
+
+.hero { background-image: url("images/hero.png"); }
+.about { background-image: url("images/about.png"); }
+
+/* Service */
+.services {
+  padding: 120px 12% 300px;
+}
+
+.services h2 {
+  font-size: 52px;         
+  font-weight: 600;
+  color: #fff;
+  margin-bottom: 60px;       
+  text-align: left;    
+  letter-spacing: 1px;
+}
+
+.service-grid {
+  display: flex;
+  flex-direction: column; 
+  gap: 80px;              
+  margin-top: 50px;       
+}
+
+.card {
+  position: relative;
+  padding-left: 56px;
+  border-left: 1px solid rgba(255,255,255,0.08);
+  transition: transform 0.4s ease, border-color 0.3s ease;
+}
+
+.card h3 { 
+  color: #fff; 
+  font-size: 20px; 
+  font-weight: 500; 
+  margin-bottom: 10px; 
+}
+
+.card p { 
+  color: #9a9a9a; 
+  font-size: 15px; 
+  line-height: 1.7; 
+  max-width: 420px; 
+}
+
+.card:hover {
+  border-left-color: #ff3c00;
+  transform: translateY(-8px);
+}
+
+.card:hover::before {
+  color: rgba(255, 60, 0, 0.4);
+}
+
+/* Contact Section */
+.contact {
+  padding: 300px 12% 120px;
+  background-image: url("images/contact.png");
+}
+
+.contact h2 {
+  font-size: 42px;
+  margin-bottom: 40px;
+  color: #fff;
+  text-align: left;
+}
+
+.contact-list {
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+  align-items: left;
+}
+
+.contact-item {
+  display: flex;
+  align-items: left;
+  gap: 18px;
+  text-decoration: none;
+  color: #bdbdbd;
+  font-size: 18px;
+  transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.contact-item .icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,0.08);
+  display: flex;
+  align-items: left;
+  justify-content: left;
+  color: #ff3c00;
+  transition: background 0.3s ease, border-color 0.3s ease;
+}
+
+.contact-item:hover {
+  color: #fff;
+  transform: translateX(6px);
+}
+
+.contact-item:hover .icon {
+  background: rgba(255, 60, 0, 0.08);
+  border-color: rgba(255, 60, 0, 0.35);
+}
+
+/* Floating Right Nav */
+.side-nav {
+  position: fixed;
+  right: 40px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 34px;
+  z-index: 1000;
+}
+
+.side-nav a {
+  color: #888;
+  text-decoration: none;
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: 1.5px;
+  transition: all 0.3s ease;
+}
+
+.side-nav a:hover {
+  color: #ff3c00;
+  transform: translateX(-4px);
+}
+
+/* Footer */
+.footer {
+  padding: 40px 0;
+  text-align: center;
+  font-size: 12px;
+  color: #555;
+}
+
+/* Animations */
+@keyframes fadeInUp {
+  0% { opacity: 0; transform: translateY(20px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsive Tweaks */
+@media (max-width: 768px) {
+  .side-nav { right: 20px; gap: 24px; }
+  .side-nav a { font-size: 18px; }
+  .services { padding: 100px 8%; }
+  .contact { padding: 60px 8% 100px; }
+}
